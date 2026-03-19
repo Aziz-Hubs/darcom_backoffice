@@ -125,4 +125,72 @@
   html {
     @apply font-sans;
     }
+  .maplibregl-popup-content {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+  }
+  .maplibregl-popup-tip {
+    display: none !important;
+  }
 }
+
+/* Global Interactivity Polish */
+@layer base {
+  button, 
+  [role="button"],
+  a,
+  input[type="submit"],
+  input[type="button"],
+  .cursor-pointer {
+    cursor: pointer !important;
+  }
+}
+
+@keyframes ticker {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* Custom Scrollbar */
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-muted-foreground/30 transition-colors hover:bg-muted-foreground/50;
+  }
+}
+
+/* Global Scrollbar Overlap */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.3) transparent;
+}
+/* MapLibre Popup Overrides (Redundant safety) */
+.maplibregl-popup-content {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+.maplibregl-popup-tip {
+  display: none !important;
+}
+
+.cursor-crosshair .maplibregl-canvas-container {
+  cursor: crosshair !important;
+}
+
